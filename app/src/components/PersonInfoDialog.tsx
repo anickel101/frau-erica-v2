@@ -92,8 +92,14 @@ export default function PersonInfoDialog({
     }
   }, [open, person.person_id])
 
-  const name = getFullName(person)
+  // The name they went by, where one is recorded, as the Family page's
+  // headline has it: "Allison McMillan", not "Mary Allison McMillan" --
+  // the Archivist asked for the pop-up to match. The legal name stays on
+  // the box the pop-up was opened from.
   const firstName = person.preferred_first_name || person.first_name
+  const name = person.preferred_first_name
+    ? `${person.preferred_first_name} ${person.last_name}`
+    : getFullName(person)
 
   return (
     <Modal
