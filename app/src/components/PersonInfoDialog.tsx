@@ -143,7 +143,11 @@ export default function PersonInfoDialog({
               </p>
             )}
             {state.kind === 'ready' && (
-              <Details detail={state.detail} currentFamilyId={currentFamilyId} />
+              <Details
+                detail={state.detail}
+                firstName={firstName}
+                currentFamilyId={currentFamilyId}
+              />
             )}
 
             {links && (
@@ -352,9 +356,13 @@ function plain(markdown: string): string {
 
 function Details({
   detail,
+  firstName,
   currentFamilyId,
 }: {
   detail: PersonDetail
+  // The name the rest of the pop-up uses -- preferred where recorded, so
+  // "Allison's parents", not "Mary's". The record carries only the legal one.
+  firstName: string
   currentFamilyId: number | null
 }) {
   // Every family page this person has, minus the one the reader is on.
@@ -369,8 +377,8 @@ function Details({
   const familyLabel = (index: number) => {
     const noun = onOwnPage ? 'other marriage' : 'family page'
     return otherFamilies.length > 1
-      ? `${detail.first_name}’s ${noun} (${index + 1} of ${otherFamilies.length})`
-      : `${detail.first_name}’s ${noun}`
+      ? `${firstName}’s ${noun} (${index + 1} of ${otherFamilies.length})`
+      : `${firstName}’s ${noun}`
   }
   const parentsFamily =
     detail.familyIdAsChild !== null && detail.familyIdAsChild !== currentFamilyId
@@ -396,7 +404,7 @@ function Details({
             {parentsFamily !== null && (
               <li>
                 <Link to={`/family/${parentsFamily}`} className={linkClass}>
-                  {detail.first_name}&rsquo;s parents
+                  {firstName}&rsquo;s parents
                 </Link>
               </li>
             )}
