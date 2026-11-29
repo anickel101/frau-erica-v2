@@ -51,11 +51,20 @@ deploy succeeded.
 ### 1. Public content
 
 ```sh
-cd app && npm run export-data
+cd app && npm run export-data         # or npm run apply-edits
 git diff app/src/data/generated/      # review before committing
-git add -A app && git commit
+npm run ci                            # read the result first
+git status --short                    # ONLY app/src/data/generated/ may show
+git add app/src/data/generated/ && git commit
+git push origin main                  # no PR -- see below
 hosting/deploy-app.sh
 ```
+
+**Content-only commits go straight to `main`, no PR** (the user's
+decision, 2026-11-29). The test is `git status`: if anything outside
+`app/src/data/generated/` changed, it is not content-only, and it takes
+a branch and a PR like code. Commit from an up-to-date `main`
+(`git pull` first) so the push is a fast-forward.
 
 ### 2. Cookbook — no export, no commit, no frontend deploy
 
