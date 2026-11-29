@@ -937,7 +937,7 @@
       "collections": []
     },
     "1032": {
-      "photos": [279, 550],
+      "photos": [279, 550, 2053],
       "writings": [],
       "texts": [17],
       "galleries": [],
@@ -3131,6 +3131,12 @@
     "2002": {
       "url": "hdr.AlikiParents1.jpg",
       "caption": "Kostas and Lina, Aliki’s parents, visited her in Madrid in 2017. They’re in the Taproom, Dan’s first beer bar, where Aliki once worked.",
+      "width": null,
+      "height": null
+    },
+    "2053": {
+      "url": "hdr.ManhattanProject.jpg",
+      "caption": "**Los Alamos**   Dorothy Scarritt McKibbin with, from left, Isidor Isaac Rabi, Robert Oppenheimer, and Victor Weisskopf at Oppenheimer's home in Los Alamos in 1944.",
       "width": null,
       "height": null
     },
