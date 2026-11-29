@@ -41,6 +41,15 @@ export function displayKicker(kicker: string | null): string | null {
   return trimmed === '' ? null : trimmed
 }
 
+// The genre a reader sees. "Other" is the archive's placeholder for a
+// text nobody has given a genre yet -- 35 of them as of November 2026 --
+// and the Archivist asked that it show as nothing rather than the word
+// "Other". Display only: the archive keeps it, which is how the Tag texts
+// page finds the texts still waiting for a genre.
+export function displayGenre(genre: string | null): string | null {
+  return genre === 'Other' ? null : genre
+}
+
 export function getAuthorPerson(document: DocumentListItem): Person | undefined {
   if (document.authorPersonId == null) return undefined
   return mockPersons.find((p) => p.person_id === document.authorPersonId)
