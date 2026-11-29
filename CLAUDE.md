@@ -48,8 +48,8 @@ catches people out is that **the Keepers cookbook does not go through
 
 1. **Public content** (documents, galleries, lexicon, photos) — edit the
    canonical database → `npm run export-data` in `app/` → review the
-   generated-JSON diff → commit → deploy `app/` with
-   `hosting/deploy-app.sh`.
+   generated-JSON diff → `npm run ci` → commit **straight to `main`**
+   and push → deploy `app/` with `hosting/deploy-app.sh`.
    Edits staged on the site (Tag texts, Tag photos, and the text editor)
    take this loop too, via `npm run apply-edits` in `app/`
    (`scripts/reviewEdits.ts`) in place of the hand edit — it applies
@@ -60,8 +60,18 @@ catches people out is that **the Keepers cookbook does not go through
    `~/scripts/frau-erica-backup.sh`, which pushes the snapshot `api/`
    reads. **No export, no commit, no frontend deploy**: the data reaches
    the site through the API, so the snapshot push *is* the publish step.
-3. **Frontend code** — edit → `npm run ci` → commit → `hosting/deploy-app.sh`.
+3. **Frontend code** — edit → `npm run ci` → commit on a branch → PR →
+   merge → `hosting/deploy-app.sh` from `main`.
 4. **API code** — edit → `npm run ci` in `api/` → `sam build && sam deploy`.
+
+**Content goes straight to `main`; code goes through a PR** (decided
+2026-11-29). A commit whose only changes are under
+`app/src/data/generated/` — staged edits, photo tags, archive fixes
+already reviewed in the apply step — is pushed to `main` directly, with
+no PR, once `npm run ci` passes. Anything else in the commit (pages,
+scripts, `api/`, docs, the schema) means a branch and a PR for the user
+to merge. `main`'s protection still requires a PR for everyone but the
+repo admin, whose bypass makes the direct push possible.
 
 A schema change to the canonical database needs a **migration**, not
 `schema.sql` — that file rebuilds from scratch and would drop
