@@ -9,6 +9,7 @@ import { getSeriesChapters } from '../data-access/public/documents'
 import type { DocumentListItem } from '../data-access/public/documents'
 import TextByline from '../components/TextByline'
 import {
+  displayGenre,
   getCollectionAuthors,
   getDocumentAuthors,
   getSeriesRepresentative,
@@ -78,7 +79,7 @@ export default function CollectionPage() {
             byline link and separate identically. */}
         <p className="text-sm text-fe-ink/70 mb-4">
           {countLabel(collection)}
-          {(authors.length > 0 || representative?.genre) && ' · '}
+          {(authors.length > 0 || displayGenre(representative?.genre ?? null)) && ' · '}
           <TextByline authors={authors} genre={representative?.genre ?? null} />
         </p>
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { DocumentDetail } from '../data-access/public/documentDetail'
 import {
+  displayGenre,
   displayKicker,
   filterTextEntries,
   getCollectionAuthors,
@@ -328,5 +329,15 @@ describe('getDocumentAuthors', () => {
       ).map((a) => a.name),
     ).toEqual(['Kurt Mueller'])
     expect(getDocumentAuthors(text({ document_id: 2, title: 'T' }))).toEqual([])
+  })
+})
+
+describe('displayGenre', () => {
+  it('shows nothing for the placeholder "Other"', () => {
+    expect(displayGenre('Other')).toBeNull()
+  })
+  it('passes a real genre through, and nothing stays nothing', () => {
+    expect(displayGenre('Memoir')).toBe('Memoir')
+    expect(displayGenre(null)).toBeNull()
   })
 })

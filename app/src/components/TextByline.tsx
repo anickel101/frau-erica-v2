@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ByAuthor } from '../utils/textDisplay'
+import { ByAuthor, displayGenre } from '../utils/textDisplay'
 
 // Shared by TextStandaloneRow, TextSeriesRow, TextPage and CollectionPage
 // -- the caller wraps this in its own <p> (font size/spacing differ
@@ -20,6 +20,7 @@ export default function TextByline({
   authors: ByAuthor[]
   genre: string | null
 }) {
+  const shown = displayGenre(genre)
   return (
     <>
       {/* The author string is always what's PRINTED; the person record
@@ -49,10 +50,10 @@ export default function TextByline({
           )}
         </span>
       ))}
-      {genre && (
+      {shown && (
         <span className={authors.length > 0 ? 'ml-2 text-fe-ink/40' : 'text-fe-ink/40'}>
           {authors.length > 0 ? '· ' : ''}
-          {genre}
+          {shown}
         </span>
       )}
     </>
