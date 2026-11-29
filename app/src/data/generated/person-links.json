@@ -437,7 +437,7 @@
     "100": {
       "photos": [18, 22, 20, 23, 2000],
       "writings": [],
-      "texts": [68, 75],
+      "texts": [5, 68, 75],
       "galleries": [],
       "collections": []
     },
@@ -3157,6 +3157,7 @@
   "texts": {
     "3": { "title": "Adelheid Erica Amanda Mueller Nickel" },
     "4": { "title": "The Call to St. Lucas Evangelical Lutheran Church" },
+    "5": { "title": "Adele dances at Jacob’s Pillow" },
     "10": { "title": "Alice Ingram Hooker (November 8, 1933 – July 23, 2019)" },
     "11": { "title": "The Lyman and Wood families" },
     "12": { "title": "Girlhood in Ohio and Massachusetts" },
