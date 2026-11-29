@@ -497,6 +497,13 @@
       "galleries": [],
       "collections": []
     },
+    "112": {
+      "photos": [],
+      "writings": [17],
+      "texts": [],
+      "galleries": [],
+      "collections": []
+    },
     "113": {
       "photos": [474],
       "writings": [],
@@ -925,21 +932,21 @@
     "1031": {
       "photos": [276, 550],
       "writings": [],
-      "texts": [],
+      "texts": [17],
       "galleries": [],
       "collections": []
     },
     "1032": {
       "photos": [279, 550],
       "writings": [],
-      "texts": [],
+      "texts": [17],
       "galleries": [],
       "collections": []
     },
     "1033": {
       "photos": [550],
       "writings": [],
-      "texts": [128, 129],
+      "texts": [17, 128, 129],
       "galleries": [],
       "collections": ["KevinMcKibbin"]
     },
@@ -3165,6 +3172,7 @@
     "14": { "title": "Alida’s letter about Charlie" },
     "15": { "title": "Ann Dorris’s pearl daisy brooch" },
     "16": { "title": "Two golden anniversaries, one remarkable woman" },
+    "17": { "title": "Dorothy and Kevin McKibbin" },
     "18": { "title": "The Ansons" },
     "19": { "title": "Elizabeth Ann Mueller" },
     "23": { "title": "Introduction" },
