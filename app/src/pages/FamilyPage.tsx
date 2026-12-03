@@ -1,7 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { markdownLink } from '../utils/markdownLink'
-import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom'
+import AdminOnly from '../components/AdminOnly'
 import HeaderPhoto from '../components/HeaderPhoto'
 import Layout from '../components/Layout'
 import PersonCard from '../components/PersonCard'
@@ -358,6 +365,29 @@ export default function FamilyPage() {
               smaller size gives it more room before wrapping awkwardly.
               Same reasoning applies to Gallery/Document titles. */}
           <h1 className="text-xl sm:text-2xl font-bold mb-4">{familyHeading(family)}</h1>
+
+          {/* The blurb goes through the staged-edits queue like a
+              gallery's summary; the header photo's caption through the
+              photo editor. A family on the default header has no photo of
+              its own to edit, so that link is left out. */}
+          <AdminOnly>
+            <p className="-mt-2 mb-4 text-sm space-x-4">
+              <Link
+                to={`/admin/edit/family/${family.family_id}`}
+                className="text-fe-link hover:text-fe-link-dark"
+              >
+                Edit this family&rsquo;s blurb
+              </Link>
+              {family.header_image_id !== null && (
+                <Link
+                  to={`/admin/edit/image/${family.header_image_id}`}
+                  className="text-fe-link hover:text-fe-link-dark"
+                >
+                  Edit the header photo
+                </Link>
+              )}
+            </p>
+          </AdminOnly>
 
           {family.description && (
             // pl-15.5 (62px) lines this text up with the name text

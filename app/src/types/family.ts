@@ -15,6 +15,9 @@ export interface FamilyDetail {
   person_1: LinkedPersonSummary | null
   person_2: LinkedPersonSummary | null
   description: string | null
+  // The header photograph's own id, so an admin can open it in the
+  // photo editor. null when the page falls back to the default header.
+  header_image_id: number | null
   header_image_url: string | null
   // Markdown -- the source data uses **bold** for a date/event lead-in,
   // same convention as Documents/Galleries captions. null whenever

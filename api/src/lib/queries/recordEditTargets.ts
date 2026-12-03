@@ -103,3 +103,37 @@ export function getEditableSeries(
   )
   return rows[0] ?? null
 }
+
+// A family: its Family page's blurb (Families.description). The archive
+// gives a family no name of its own, so it is named for its couple, as
+// the Family page heading is: by the first name each went by.
+export interface EditableFamily {
+  family_id: number
+  name: string
+  description: string | null
+}
+
+const FAMILY_COLUMNS = `family_id,
+  TRIM(COALESCE((SELECT COALESCE(NULLIF(preferred_first_name, ''), first_name) || ' ' || last_name FROM Persons
+                  WHERE person_id = Families.person_id_1), '')
+       || CASE WHEN person_id_1 IS NOT NULL AND person_id_2 IS NOT NULL
+               THEN ' and ' ELSE '' END
+       || COALESCE((SELECT COALESCE(NULLIF(preferred_first_name, ''), first_name) || ' ' || last_name FROM Persons
+                     WHERE person_id = Families.person_id_2), '')) AS name,
+  description`
+
+export function listEditableFamilies(db: Database): EditableFamily[] {
+  return queryAll<EditableFamily>(
+    db,
+    `SELECT ${FAMILY_COLUMNS} FROM Families ORDER BY family_id`,
+  )
+}
+
+export function getEditableFamily(db: Database, familyId: number): EditableFamily | null {
+  const rows = queryAll<EditableFamily>(
+    db,
+    `SELECT ${FAMILY_COLUMNS} FROM Families WHERE family_id = :id`,
+    { ':id': familyId },
+  )
+  return rows[0] ?? null
+}

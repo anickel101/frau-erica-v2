@@ -304,6 +304,11 @@ queue until it is applied. The kinds, each an entry in
   `series_key` word, not a number: name, blurb) — plain fields, one spec
   each, planned by `src/lib/recordEditPlan.ts`, edited at
   `/admin/edit/:type/:id`.
+- `family`: a Family page's blurb (`Families.description`), the one
+  field, linked from the Family page for admins. Families are gated, so
+  the blurb reaches the site through the snapshot, not the export:
+  `apply-edits` pushes the snapshot, and a family-only batch needs no
+  commit or deploy at all.
 
 **Publishing:** `is_published` is a field on `document` (applied to both
 halves of a bilingual pair) and `image`. Unpublishing hides an item and

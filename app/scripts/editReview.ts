@@ -220,6 +220,16 @@ export const PLAIN_RECORDS = {
     nameColumn: 'name',
     fields: ['name', 'blurb'],
   },
+  // A Family page's blurb. A family has no name column, so it is named
+  // for its couple -- an expression, which plainRow selects AS __name.
+  family: {
+    table: 'Families',
+    key: 'family_id',
+    numericKey: true,
+    label: 'Family',
+    nameColumn: `TRIM(COALESCE((SELECT COALESCE(NULLIF(preferred_first_name, ''), first_name) || ' ' || last_name FROM Persons WHERE person_id = Families.person_id_1), '') || ' & ' || COALESCE((SELECT COALESCE(NULLIF(preferred_first_name, ''), first_name) || ' ' || last_name FROM Persons WHERE person_id = Families.person_id_2), ''), ' &')`,
+    fields: ['description'],
+  },
 } as const
 
 export type PlainType = keyof typeof PLAIN_RECORDS

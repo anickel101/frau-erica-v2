@@ -54,7 +54,9 @@ catches people out is that **the Keepers cookbook does not go through
    take this loop too, via `npm run apply-edits` in `app/`
    (`scripts/reviewEdits.ts`) in place of the hand edit — it applies
    them, exports, and pushes the snapshot. `npm run review-edits` alone
-   reports what's waiting and writes nothing.
+   reports what's waiting and writes nothing. A **family blurb** edit is
+   the exception: Family pages are gated, so its snapshot push is the
+   whole publish, and the export shows no diff.
 2. **Cookbook content** — edit the canonical database (or re-run
    `npm run import-keepers` for a bulk reimport) → run
    `~/scripts/frau-erica-backup.sh`, which pushes the snapshot `api/`

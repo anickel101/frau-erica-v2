@@ -1,12 +1,12 @@
 import type { PendingEdit, RecordValue } from '../../utils/recordEditorState'
 import { apiFetch } from './apiClient'
 
-// Staged edits to photographs, galleries and collections: the same queue
+// Staged edits to photographs, galleries, collections and family blurbs: the same queue
 // as the text edits (see textEdits.ts and api/CLAUDE.md's "Staged
 // edits"), for records whose fields are plain values. They reach the
 // archive through scripts/reviewEdits.ts.
 
-export type RecordType = 'image' | 'gallery' | 'series'
+export type RecordType = 'image' | 'gallery' | 'series' | 'family'
 
 interface QueuedEdit extends PendingEdit {
   entity: string
