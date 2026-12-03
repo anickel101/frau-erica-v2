@@ -1,9 +1,11 @@
 import type { Database } from 'sql.js'
 import { personExists } from './queries/photoTagTargets'
 import {
+  getEditableFamily,
   getEditableGallery,
   getEditableImage,
   getEditableSeries,
+  listEditableFamilies,
   listEditableGalleries,
   listEditableImages,
   listEditableSeries,
@@ -142,4 +144,22 @@ const series = plainRecord(
   },
 )
 
-export const EDIT_TYPES: Record<string, EditType> = { document, image, gallery, series }
+// A family's blurb on its Family page. The longest in the archive is
+// 1,593 characters.
+const family = plainRecord(
+  'family',
+  positiveInt,
+  listEditableFamilies,
+  (db, id) => getEditableFamily(db, id as number),
+  {
+    description: { kind: 'text', max: 8000 },
+  },
+)
+
+export const EDIT_TYPES: Record<string, EditType> = {
+  document,
+  image,
+  gallery,
+  series,
+  family,
+}

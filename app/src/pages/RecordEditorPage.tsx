@@ -25,7 +25,8 @@ import {
 } from '../utils/recordEditorState'
 
 // The admin editor for a photograph's caption and details, a gallery's
-// name and summary, or a collection's name and blurb -- records whose
+// name and summary, a collection's name and blurb, or a family's blurb --
+// records whose
 // fields are plain values. Same workings as the text editor: autosaved
 // drafts shared between admins, Submit when ready, Discard to withdraw,
 // and nothing reaches the archive until scripts/reviewEdits.ts applies it.
@@ -94,10 +95,25 @@ const KINDS: Record<RecordType, Kind> = {
     heading: (_record, values) => values.name,
     viewHref: (record) => `/collections/${String(record.slug)}`,
   },
+  family: {
+    noun: 'family',
+    fields: [
+      {
+        key: 'description',
+        label: 'Blurb',
+        kind: 'text',
+        hint: 'Shown under the names on the Family page. A blank line starts a new paragraph.',
+      },
+    ],
+    heading: (record) => String(record.name),
+    viewHref: (_record, id) => `/family/${id}`,
+  },
 }
 
 function isRecordType(value: string | undefined): value is RecordType {
-  return value === 'image' || value === 'gallery' || value === 'series'
+  return (
+    value === 'image' || value === 'gallery' || value === 'series' || value === 'family'
+  )
 }
 
 export default function RecordEditorPage() {
@@ -341,7 +357,7 @@ function RecordEditor({
 
 // Each record as its own page sets it: a photograph with the caption line
 // the gallery gives it, a gallery's name over its summary, a collection's
-// name over its introduction.
+// name over its introduction, a family's names over its blurb.
 function Preview({
   type,
   record,
@@ -352,6 +368,16 @@ function Preview({
   values: FormValues
 }) {
   if (type === 'image') return <PhotoPreview record={record} values={values} />
+  if (type === 'family') {
+    return (
+      <>
+        <h2 className="text-xl sm:text-2xl font-bold mb-3">{String(record.name)}</h2>
+        <div className="text-[14px] text-fe-ink [&_p]:mb-3">
+          <ReactMarkdown components={markdownLink}>{values.description}</ReactMarkdown>
+        </div>
+      </>
+    )
+  }
   const body = type === 'gallery' ? values.summary : values.blurb
   return (
     <>

@@ -187,7 +187,7 @@ function checkDocument(edit: CheckedEdit): CheckedEdit {
   }
 }
 
-// A photograph, gallery or collection: one row, plain columns.
+// A photograph, gallery, collection or family: one row, plain columns.
 function plainRow(
   type: PlainType,
   id: number | string,

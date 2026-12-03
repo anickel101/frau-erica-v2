@@ -2,6 +2,7 @@ import type { Database } from 'sql.js'
 import { beforeEach, describe, expect, test } from 'vitest'
 import { createTestDb } from '../testFixtures'
 import {
+  getEditableFamily,
   getEditableGallery,
   getEditableImage,
   getEditableSeries,
@@ -56,4 +57,34 @@ test('a gallery, by id', () => {
 test('a collection, by its key', () => {
   expect(getEditableSeries(db, 'FredKnief')?.blurb).toBe('His essays.')
   expect(getEditableSeries(db, 'NoSuch')).toBeNull()
+})
+
+describe('families', () => {
+  beforeEach(() => {
+    db.run(
+      `INSERT INTO Persons (person_id, first_name, preferred_first_name, last_name)
+       VALUES (900, 'Mark', NULL, 'Nickel'), (901, 'Mary', 'Allison', 'McMillan')`,
+    )
+    db.run(
+      `INSERT INTO Families (family_id, person_id_1, person_id_2, description)
+       VALUES (900, 900, 901, 'They met singing.'), (901, 900, NULL, NULL)`,
+    )
+  })
+
+  test('named for the couple, by the names they went by, with the blurb', () => {
+    expect(getEditableFamily(db, 900)).toEqual({
+      family_id: 900,
+      name: 'Mark Nickel and Allison McMillan',
+      description: 'They met singing.',
+    })
+  })
+
+  test('a one-person family is named for that person alone', () => {
+    expect(getEditableFamily(db, 901)).toEqual({
+      family_id: 901,
+      name: 'Mark Nickel',
+      description: null,
+    })
+    expect(getEditableFamily(db, 999)).toBeNull()
+  })
 })

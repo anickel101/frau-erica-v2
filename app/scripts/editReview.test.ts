@@ -138,7 +138,13 @@ describe('plainStatement', () => {
       "UPDATE Series SET blurb = 'Fred''s essays.' WHERE series_key = 'FredKnief';",
     )
   })
+  test('a family blurb', () => {
+    expect(plainStatement('family', 13, 'description', 'They met singing.')).toBe(
+      "UPDATE Families SET description = 'They met singing.' WHERE family_id = 13;",
+    )
+  })
   test.each([
+    ['family', 13, 'tags'],
     ['image', 246, 'url'],
     ['gallery', 3, 'lead_image_id'],
     ['series', 'FredKnief', 'slug'],
