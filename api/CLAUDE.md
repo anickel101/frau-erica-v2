@@ -19,13 +19,13 @@ Live stack: `frau-erica-api`, region `us-east-1`. Base URL is in
   deploy loop; `samconfig.toml` (committed — holds non-secret config
   only, see "Secrets" below) remembers the stack name/region/profile
   so `sam deploy` needs no flags after the first `--guided` run.
-- **Lambda, Node.js 22, one function per route** — not one big
+- **Lambda, Node.js 24, one function per route** — not one big
   function with internal routing. Matches this project's existing
   pattern (`GetPersonFunction`, `SearchFunction`, etc.) and keeps each
   function's IAM policy scoped to exactly what that one route needs
   (see "IAM philosophy" below).
 - **esbuild** (via SAM's built-in `BuildMethod: esbuild`) — bundles
-  each handler to a single JS file. `Format: cjs`, `Target: node22` on
+  each handler to a single JS file. `Format: cjs`, `Target: node24` on
   every function block.
 - **API Gateway HTTP API**, not REST API — cheaper, simpler, sufficient
   for this project's needs. One Cognito JWT authorizer

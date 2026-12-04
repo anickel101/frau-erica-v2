@@ -43,7 +43,7 @@ Parameters:
 
 Globals:
   Function:
-    Runtime: nodejs22.x
+    Runtime: nodejs24.x
     Timeout: 10
     MemorySize: 256
 
@@ -386,7 +386,7 @@ Resources:
         EntryPoints:
           - src/handlers/persons.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/persons.handler
@@ -424,7 +424,7 @@ Resources:
         EntryPoints:
           - src/handlers/families.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/families.handler
@@ -458,7 +458,7 @@ Resources:
         EntryPoints:
           - src/handlers/search.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/search.handler
@@ -492,7 +492,7 @@ Resources:
         EntryPoints:
           - src/handlers/anniversaries.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/anniversaries.handler
@@ -530,7 +530,7 @@ Resources:
         EntryPoints:
           - src/handlers/recipes.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/recipes.handler
@@ -564,7 +564,7 @@ Resources:
         EntryPoints:
           - src/handlers/recipe.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/recipe.handler
@@ -601,7 +601,7 @@ Resources:
         EntryPoints:
           - src/handlers/me.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/me.handler
@@ -625,7 +625,7 @@ Resources:
         EntryPoints:
           - src/handlers/germline.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/germline.handler
@@ -659,7 +659,7 @@ Resources:
         EntryPoints:
           - src/handlers/requestAccess.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/requestAccess.handler
@@ -745,7 +745,7 @@ Resources:
         EntryPoints:
           - src/handlers/adminApproveUser.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/adminApproveUser.handler
@@ -789,7 +789,7 @@ Resources:
         EntryPoints:
           - src/handlers/adminListUsers.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/adminListUsers.handler
@@ -831,7 +831,7 @@ Resources:
         EntryPoints:
           - src/handlers/adminUpdateUser.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/adminUpdateUser.handler
@@ -862,7 +862,7 @@ Resources:
         EntryPoints:
           - src/handlers/adminUpdateUserGroup.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/adminUpdateUserGroup.handler
@@ -901,7 +901,7 @@ Resources:
         EntryPoints:
           - src/handlers/adminDeleteUser.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/adminDeleteUser.handler
@@ -948,7 +948,7 @@ Resources:
         EntryPoints:
           - src/handlers/addPhotoTag.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/addPhotoTag.handler
@@ -988,7 +988,7 @@ Resources:
         EntryPoints:
           - src/handlers/deletePhotoTag.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/deletePhotoTag.handler
@@ -1019,7 +1019,7 @@ Resources:
         EntryPoints:
           - src/handlers/listPhotoTags.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/listPhotoTags.handler
@@ -1067,7 +1067,7 @@ Resources:
         EntryPoints:
           - src/handlers/saveEdits.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/saveEdits.handler
@@ -1110,7 +1110,7 @@ Resources:
         EntryPoints:
           - src/handlers/listEdits.ts
         Format: cjs
-        Target: node22
+        Target: node24
         Sourcemap: false
     Properties:
       Handler: src/handlers/listEdits.handler
