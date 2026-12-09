@@ -1,7 +1,8 @@
 import { FormEvent, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { buttonClassName, inputClassName } from '../utils/formStyles'
+import { safeReturnPath } from '../utils/loginReturn'
 
 type Step =
   'credentials' | 'newPassword' | 'forgotPasswordRequest' | 'forgotPasswordConfirm'
@@ -231,6 +232,9 @@ export default function LoginForm() {
   const { login, completeNewPassword, requestPasswordReset, confirmPasswordReset } =
     useAuth()
   const navigate = useNavigate()
+  // Where the reader was headed when a members-only page sent them here.
+  const [searchParams] = useSearchParams()
+  const returnTo = safeReturnPath(searchParams.get('next'))
 
   const [step, setStep] = useState<Step>('credentials')
   const [email, setEmail] = useState('')
@@ -251,7 +255,7 @@ export default function LoginForm() {
       if (result.outcome === 'newPasswordRequired') {
         setStep('newPassword')
       } else {
-        navigate('/')
+        navigate(returnTo, { replace: true })
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong logging in.')
@@ -266,7 +270,7 @@ export default function LoginForm() {
     setSubmitting(true)
     try {
       await completeNewPassword(newPassword)
-      navigate('/')
+      navigate(returnTo, { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not set the new password.')
     } finally {

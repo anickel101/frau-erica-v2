@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom'
 import AdminPhotoId from '../components/AdminPhotoId'
 import InlineMarkdown from '../components/InlineMarkdown'
 import Layout from '../components/Layout'
@@ -25,17 +31,33 @@ export default function PersonPhotosPage() {
   const index = usePersonLinks()
   const navigate = useNavigate()
   const location = useLocation()
-  const [zoomed, setZoomed] = useState<LinkedPhoto | null>(null)
-
   const person = mockPersons.find((p) => p.person_id === personId)
   const photos = index?.(personId)?.photos ?? []
+
+  // The enlarged photograph lives in the address (?photo=), so a link
+  // copied while it is open opens it again. Swapped in place, not pushed:
+  // Back leaves the page, as it did before.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const zoomedId = Number(searchParams.get('photo')) || null
+  const zoomed = photos.find((photo) => photo.image_id === zoomedId) ?? null
+  const setZoomed = (photo: LinkedPhoto | null) =>
+    setSearchParams(
+      (params) => {
+        if (photo === null) params.delete('photo')
+        else params.set('photo', String(photo.image_id))
+        return params
+      },
+      { replace: true },
+    )
   const name = person ? getFullName(person) : 'this person'
 
   // Back to wherever the reader came from -- normally the family page
   // with the pop-up still open (see FamilyPage's ?about=). Arriving from
   // outside the site (a pasted link) there is no "from", so it falls back
   // to their family page with the pop-up opened.
-  const cameFromSite = location.key !== 'default'
+  // Taken once, on arrival: swapping ?photo= in place gives the location a
+  // new key, which would otherwise read as having come from the site.
+  const [cameFromSite] = useState(location.key !== 'default')
   const fallback =
     person?.linkedFamilyId != null
       ? `/family/${person.linkedFamilyId}?about=${personId}`

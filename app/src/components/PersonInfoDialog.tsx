@@ -52,6 +52,8 @@ export default function PersonInfoDialog({
   currentFamilyId,
   open,
   onClose,
+  zoomedPhotoId,
+  onZoomChange,
 }: {
   person: LinkedPersonSummary
   links: PersonLinks | null
@@ -60,21 +62,26 @@ export default function PersonInfoDialog({
   currentFamilyId: number | null
   open: boolean
   onClose: () => void
+  // The photograph shown large, held by the page in its address
+  // (?photo=), so a link copied from the address bar opens this exact
+  // photograph -- the Archivist tried to share one and the link only
+  // reached the family page. An id this person has no photograph for
+  // (a stale link) just shows the pop-up.
+  zoomedPhotoId: number | null
+  onZoomChange: (imageId: number | null) => void
 }) {
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
-  const [zoomed, setZoomed] = useState<LinkedPhoto | null>(null)
+  const zoomed = links?.photos.find((photo) => photo.image_id === zoomedPhotoId) ?? null
+  const setZoomed = (photo: LinkedPhoto | null) => onZoomChange(photo?.image_id ?? null)
 
-  // Back to "loading", and out of any zoom, each time the dialog opens,
-  // so a second open doesn't flash the previous person. A render-time
-  // reset rather than a setState at the top of the effect, which React
-  // flags as a cascading render.
+  // Back to "loading" each time the dialog opens, so a second open
+  // doesn't flash the previous person. A render-time reset rather than a
+  // setState at the top of the effect, which React flags as a cascading
+  // render.
   const [wasOpen, setWasOpen] = useState(open)
   if (open !== wasOpen) {
     setWasOpen(open)
-    if (open) {
-      setState({ kind: 'loading' })
-      setZoomed(null)
-    }
+    if (open) setState({ kind: 'loading' })
   }
 
   useEffect(() => {
