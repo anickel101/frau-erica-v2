@@ -237,10 +237,24 @@ export default function FamilyPage() {
   const location = useLocation()
   const navigate = useNavigate()
   const aboutId = Number(searchParams.get('about')) || null
+  // A photograph enlarged inside the pop-up (?photo=). Swapped in place
+  // rather than pushed, keeping the pop-up's own history state, so Back
+  // still closes the pop-up as before.
+  const photoId = Number(searchParams.get('photo')) || null
+  const setPhoto = (imageId: number | null) =>
+    setSearchParams(
+      (params) => {
+        if (imageId === null) params.delete('photo')
+        else params.set('photo', String(imageId))
+        return params
+      },
+      { replace: true, state: location.state },
+    )
   const openAbout = (personId: number) =>
     setSearchParams(
       (params) => {
         params.set('about', String(personId))
+        params.delete('photo')
         return params
       },
       { state: { aboutPushed: true } },
@@ -253,6 +267,7 @@ export default function FamilyPage() {
     setSearchParams(
       (params) => {
         params.delete('about')
+        params.delete('photo')
         return params
       },
       { replace: true },
@@ -517,6 +532,8 @@ export default function FamilyPage() {
           currentFamilyId={family.family_id}
           open
           onClose={closeAbout}
+          zoomedPhotoId={photoId}
+          onZoomChange={setPhoto}
         />
       )}
     </Layout>
